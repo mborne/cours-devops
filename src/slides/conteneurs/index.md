@@ -1,23 +1,61 @@
 ---
-theme: marp-ensg
+marp: true
+theme: cours
 paginate: true
-footer: ENSG - <a href="./#2">Introduction à la méthode DevOps</a> - mars 2025
-header: '<div><img src="./img/logo-ensg.png" alt="ENSG" height="64px"/></div>'
+lang: fr
+title: DevOps avec des conteneurs
+footer: Introduction à la méthode DevOps — Mickaël Borne — mars 2025
 ---
 
-# DevOps avec des conteneurs
+<!-- _class: title -->
+<!-- _paginate: skip -->
+<!-- _footer: "" -->
 
-- [Principe de fonctionnement](#principe-de-fonctionnement)
-- [Les principaux concepts](#les-principaux-concepts)
-- [Les principaux clients](#les-principaux-clients)
-- [Les dépôts d'images](#les-dépôts-dimages)
-- [L'observabilité](#lobservabilité)
-- [Découvrir docker par la pratique](#découvrir-docker-par-la-pratique)
-- [Le déploiement de GeoStack](#le-déploiement-de-geostack)
-- [L'intérêt des conteneurs](#lintérêt-des-conteneurs)
-- [Que manque-t'il à ce stade?](#que-manque-til-à-ce-stade)
+###### Introduction à la méthode DevOps
+
+# DevOps **avec des conteneurs**
+
+mars 2025
+
+Mickaël Borne
 
 ---
+
+<!-- _class: columns -->
+
+## Plan
+
+<div class="col">
+
+1. [Principe de fonctionnement](#principe-de-fonctionnement)
+2. [Les principaux concepts](#les-principaux-concepts)
+3. [Les principaux clients](#les-principaux-clients)
+4. [Les dépôts d'images](#les-dépôts-dimages)
+5. [L'observabilité](#lobservabilité)
+
+</div>
+<div class="col">
+
+6. [Découvrir docker par la pratique](#découvrir-docker-par-la-pratique)
+7. [Le déploiement de GeoStack](#le-déploiement-de-geostack)
+8. [L'intérêt des conteneurs](#lintérêt-des-conteneurs)
+9. [Que manque-t'il à ce stade?](#que-manque-til-à-ce-stade)
+
+</div>
+
+---
+
+<!-- _class: chapter -->
+<!-- _paginate: hold -->
+<!-- _footer: "" -->
+
+###### 01
+
+# **Principe de fonctionnement**
+
+---
+
+<!-- _class: columns -->
 
 ## Principe de fonctionnement
 
@@ -25,15 +63,15 @@ header: '<div><img src="./img/logo-ensg.png" alt="ENSG" height="64px"/></div>'
 
 Par rapport aux VM, les conteneurs docker sont basés sur des **fonctionnalités d'isolation du noyau Linux** :
 
-<div class="left illustration">
+<div class="col center">
 
-<img src="img/docker-vs-vm.png" alt="Conteneur vs VM" style="height: 200px" />
+![Conteneur vs VM h:200px](../img/docker-vs-vm.png)
 
 (source : <a href="https://www.docker.com/resources/what-container/">www.docker.com - Comparing Containers and Virtual Machines</a>)
 
 </div>
 
-<div class="right">
+<div class="col">
 
 Le **démarrage d'un conteneur sera plus rapide que le démarrage d'une VM** car :
 
@@ -66,11 +104,22 @@ Docker (2013) apporte par contre un ensemble cohérent **de concepts et d'outils
 
 ---
 
+<!-- _class: chapter -->
+<!-- _paginate: hold -->
+<!-- _footer: "" -->
+
+###### 02
+
+# **Les principaux concepts**
+
+---
+
+<!-- _class: dense -->
+
 ## Les principaux concepts
 
 ### Vue d'ensemble des concepts
 
-<div style="font-size: 0.9em">
 
 L'utilisation de docker amènera en effet à manipuler plusieurs concepts :
 
@@ -81,6 +130,16 @@ L'utilisation de docker amènera en effet à manipuler plusieurs concepts :
 - Les **volumes** qui permettent d'externaliser les données des **conteneurs** ("montage de disque")
 - Les **réseaux** qui permettent la communication entre les conteneurs.
 - Le **démon docker** qui met à disposition [une API pour gérer les conteneurs, images, volumes, réseaux,...](https://docs.docker.com/engine/api/v1.45/).
+
+---
+
+<!-- _class: chapter -->
+<!-- _paginate: hold -->
+<!-- _footer: "" -->
+
+###### 03
+
+# **Les principaux clients**
 
 ---
 
@@ -95,11 +154,22 @@ Nous mentionnerons l'existance d'**interfaces graphiques** (ex : [Portainer](htt
 
 ---
 
+<!-- _class: chapter -->
+<!-- _paginate: hold -->
+<!-- _footer: "" -->
+
+###### 04
+
+# **Les dépôts d'images**
+
+---
+
+<!-- _class: dense -->
+
 ## Les dépôts d'images
 
 ### DockerHub
 
-<div style="font-size: 0.85em">
 
 Nous trouverons plusieurs dépôts d'images mettant à disposition des images docker prêtes à l'emploi. Le plus connu étant [DockerHub](https://hub.docker.com/search?q=) qui met à disposition :
 
@@ -114,15 +184,14 @@ Pour déployer GeoStack, nous y trouverons par exemple :
 
 > Nous remarquerons que l'utilisation de DockerHub pour stocker des images ne sera pas forcément gratuite (c.f. [docker.com - Pricing & Subscriptions](https://www.docker.com/pricing/)) et qu'il existe une [limite de nombre de téléchargement par IP ou par utilisateur](https://docs.docker.com/docker-hub/download-rate-limit/).
 
-</div>
-
 ---
+
+<!-- _class: dense -->
 
 ## Les dépôts d'images
 
 ### Les autres dépôts d'images publiques
 
-<div style="font-size: 0.95em">
 
 Il existe d'autres dépôts d'images publiquement accessibles dont :
 
@@ -133,8 +202,6 @@ Ainsi :
 
 - **En l'absence de précision, nous utiliserons DockerHub** (utiliser l'image `keycloak/keycloak` sera équivalent à utiliser l'image `docker.io/keycloak/keycloak`).
 - **Nous préciserons le domaine en cas d'utilisation d'un autre dépôt** (ex : `quay.io/keycloak/keycloak`)
-
-</div>
 
 ---
 
@@ -169,11 +236,22 @@ L'utilisation de ces derniers sera parfois imposée pour utiliser certaines fonc
 
 ---
 
+<!-- _class: chapter -->
+<!-- _paginate: hold -->
+<!-- _footer: "" -->
+
+###### 05
+
+# **L'observabilité**
+
+---
+
+<!-- _class: dense -->
+
 ## L'observabilité
 
 ### Les journaux applicatifs
 
-<div style="font-size: 0.9em">
 
 Nous soulignerons que **la gestion des journaux applicatifs est unifiée** par :
 
@@ -185,8 +263,6 @@ Nous soulignerons que **la gestion des journaux applicatifs est unifiée** par :
 > 
 > (2) journald semble particulièrement intéressant pour unifier les journaux des conteneurs avec ceux des services systemd classiques afin d'en faciliter la centralisation.
 
-</div>
-
 ---
 
 ## L'observabilité
@@ -197,6 +273,15 @@ En outre, nous soulignerons que **docker collectera des métriques systèmes sur
 
 Ces métriques seront disponibles au niveau de l'API docker et via la commande [docker stats](https://docs.docker.com/engine/reference/commandline/stats/).
 
+---
+
+<!-- _class: chapter -->
+<!-- _paginate: hold -->
+<!-- _footer: "" -->
+
+###### 06
+
+# **Découvrir docker par la pratique**
 
 ---
 
@@ -213,13 +298,15 @@ Pour approfondir sur cette technologie, vous pourrez suivre un cours dédié ou 
 
 ---
 
+<!-- _class: columns -->
+
 ## Découvrir docker par la pratique
 
 ### Installation de docker
 
 Nous allons nous assurer d'avoir une installation fonctionnelle de docker permettant d'exécuter `docker run hello-world`.
 
-<div class="left">
+<div class="col">
 
 Si docker n'est pas installé sur votre poste, vous pourrez :
 
@@ -228,9 +315,9 @@ Si docker n'est pas installé sur votre poste, vous pourrez :
 
 </div>
 
-<div class="right illustration">
+<div class="col center">
 
-![h:280px](img/play-with-docker.png)
+![h:230px](../img/play-with-docker.png)
 
 Play with Docker
 
@@ -259,8 +346,9 @@ La configuration par défaut du démon (`/etc/docker/daemon.json`) devra être a
 - Éviter les conflits d'IP entre les réseaux virtuels créés par docker et le réseau local (`bip` et `default-address-pools`)
 - Définir les bonnes options de sécurité (voir [docker-bench-for-security](https://github.com/docker/docker-bench-security#docker-bench-for-security))
 
-
 ---
+
+<!-- _class: dense -->
 
 ## Découvrir docker par la pratique
 
@@ -276,6 +364,16 @@ Pour la prise en main de [docker compose](https://docs.docker.com/compose/refere
 - [mborne/docker-devbox - postgis](https://github.com/mborne/docker-devbox/tree/master/postgis)
 
 > (1) Il faudra en pré-requis exécuter `docker network create devbox` (l'intérêt de la chose sera expliqué par la suite)
+
+---
+
+<!-- _class: chapter -->
+<!-- _paginate: hold -->
+<!-- _footer: "" -->
+
+###### 07
+
+# **Le déploiement de GeoStack**
 
 ---
 
@@ -341,9 +439,20 @@ En complément, nous constaterons que [traefik](https://doc.traefik.io/traefik/)
 
 ---
 
+<!-- _class: chapter -->
+<!-- _paginate: hold -->
+<!-- _footer: "" -->
+
+###### 08
+
+# **L'intérêt des conteneurs**
+
+---
+
+<!-- _class: dense -->
+
 ## L'intérêt des conteneurs
 
-<div style="font-size: 0.9em">
 
 En synthèse, nous soulignerons le succès de docker doit beaucoup aux points suivants :
 
@@ -357,7 +466,15 @@ En synthèse, nous soulignerons le succès de docker doit beaucoup aux points su
   - Le reverse proxy [traefik](https://doc.traefik.io/traefik/) qui se configure automatiquement en inspectant les conteneurs (**introspection**)
   - L'IHM [portainer](https://www.portainer.io/) qui permet de démarrer des conteneurs (**réflexion**)
 
-</div>
+---
+
+<!-- _class: chapter -->
+<!-- _paginate: hold -->
+<!-- _footer: "" -->
+
+###### 09
+
+# **Que manque-t'il à ce stade?**
 
 ---
 
@@ -370,4 +487,14 @@ En l'état, si cherchions à héberger GeoStack sur plusieurs machines, nous rem
 
 Les **conteneurs** étant une **technologie d'isolation**, nous avons actuellement uniquement l'option de **scalabilité verticale**.
 
-Nous allons voir comment y remédier dans la partie [DevOps avec Kubernetes](kubernetes.html).
+Nous allons voir comment y remédier dans la partie [DevOps avec Kubernetes](../kubernetes/index.md).
+
+---
+
+<!-- _class: end -->
+<!-- _paginate: skip -->
+<!-- _footer: "" -->
+
+# **Merci**
+
+[Sommaire du cours](../index.md#2) · [Annexes et références](https://mborne.github.io/devops/)

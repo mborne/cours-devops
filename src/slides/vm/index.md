@@ -1,19 +1,45 @@
 ---
-theme: marp-ensg
+marp: true
+theme: cours
 paginate: true
-footer: ENSG - <a href="./#2">Introduction à la méthode DevOps</a> - mars 2025
-header: '<div><img src="./img/logo-ensg.png" alt="ENSG" height="64px"/></div>'
+lang: fr
+title: DevOps avec des VM
+footer: Introduction à la méthode DevOps — Mickaël Borne — mars 2025
 ---
 
-# DevOps avec des VM
+<!-- _class: title -->
+<!-- _paginate: skip -->
+<!-- _footer: "" -->
 
-- [Contexte](#contexte)
-- [Architecture initiale](#architecture-initiale)
-- [La création d'un livrable](#la-création-dun-livrable-14)
-- [La création des VM](#la-création-des-vm-15)
-- [Le déploiement de l'application](#le-déploiement-de-lapplication)
-- [Que manque-t'il?](#que-manque-til)
-- [L'incontournable zone d'hébergement](#lincontournable-zone-dhébergement)
+###### Introduction à la méthode DevOps
+
+# DevOps **avec des VM**
+
+mars 2025
+
+Mickaël Borne
+
+---
+
+## Plan
+
+1. [Contexte](#contexte)
+2. [Architecture initiale](#architecture-initiale)
+3. [La création d'un livrable](#la-création-dun-livrable)
+4. [La création des VM](#la-création-des-vm)
+5. [Le déploiement de l'application](#le-déploiement-de-lapplication)
+6. [Que manque-t'il?](#que-manque-til)
+7. [L'incontournable zone d'hébergement](#lincontournable-zone-dhébergement)
+
+---
+
+<!-- _class: chapter -->
+<!-- _paginate: hold -->
+<!-- _footer: "" -->
+
+###### 01
+
+# **Contexte**
 
 ---
 
@@ -28,13 +54,23 @@ Nous appellerons le système résultant **GeoStack** (afin d'avoir un nompour le
 
 ---
 
+<!-- _class: chapter -->
+<!-- _paginate: hold -->
+<!-- _footer: "" -->
+
+###### 02
+
+# **Architecture initiale**
+
+---
+
 ## Architecture initiale
 
 Nous commencerons par l'architecture triviale suivante :
 
-<div class="illustration">
+<div class="center">
 
-![GeoStack 0.1](schema/geostack-0.1.png)
+![GeoStack 0.1](../schema/geostack-0.1.png)
 
 </div>
 
@@ -42,13 +78,24 @@ Nous en étudierons les limites par la suite.
 
 ---
 
+<!-- _class: chapter -->
+<!-- _paginate: hold -->
+<!-- _footer: "" -->
+
+###### 03
+
+# **La création d'un livrable**
+
+---
+
+<!-- _class: dense -->
+
 ## La création d'un livrable (1/4)
 
 ### Ne pas construire l'application en PRODUCTION
 
-<div style="font-size: 0.9em">
 
-<span style="color: red; font-weight">Construire une application sur la PRODUCTION amène de nombreux problèmes :</span>
+<strong class="magenta">Construire une application sur la PRODUCTION amène de nombreux problèmes :</strong>
 
 - Le risque de **ne pas pouvoir redéployer l'application en cas de problème** (ex : disparition d'une dépendance, indisponibilité d'un service,...)
 - Une **augmentation de la durée du déploiement** (construction sur chaque instance)
@@ -57,8 +104,6 @@ Nous en étudierons les limites par la suite.
 - ...
 
 > NB : L'utilisation d'un fichier `package-lock.json`, `composer.lock`,... ne vous protégera que contre une montée en version inattendue des dépendances.
-
-</div>
 
 ---
 
@@ -79,11 +124,12 @@ Pour le déploiement d'une application en PRODUCTION, il est important de :
 
 ---
 
+<!-- _class: dense -->
+
 ## La création d'un livrable (3/4)
 
 ### Packager sa propre application
 
-<div style="font-size: 0.75em">
 
 Dans le cas où il convient de créer un livrable pour sa propre application, nous remarquerons que :
 
@@ -96,8 +142,6 @@ Dans le cas où il convient de créer un livrable pour sa propre application, no
 Nous n'entrerons pas trop dans le détail (*spoiler* : nous verrons comment l'utilisation de conteneurs solutionne ce problème)
 
 > (1) Voir [github.com - IGNF/validator - build-deb.sh](https://github.com/IGNF/validator/blob/master/build-deb.sh) pour un exemple trivial (sans script pré/post-installation).
-
-</div>
 
 ---
 
@@ -112,11 +156,22 @@ Dans le cas présent, nous avons cette chance :
 
 ---
 
+<!-- _class: chapter -->
+<!-- _paginate: hold -->
+<!-- _footer: "" -->
+
+###### 04
+
+# **La création des VM**
+
+---
+
+<!-- _class: dense -->
+
 ## La création des VM (1/5)
 
 ### La variété des API
 
-<div style="font-size: 0.9em">
 
 Il existe une grande variétés d'offres d'hébergement offrant une API permettant de contrôler :
 
@@ -128,8 +183,6 @@ Il existe une grande variétés d'offres d'hébergement offrant une API permetta
 - ...
 
 Nous trouverons des **concepts spécifiques à chaque solution dans ces API** (c.f. [API OVHCloud](https://api.us.ovhcloud.com/console/), [API Scaleway](https://developers.scaleway.com/en/), [DigitalOcean API (2.0)](https://docs.digitalocean.com/reference/api/api-reference/)...)
-
-</div>
 
 ---
 
@@ -162,9 +215,9 @@ Pour ce cours, nous allons plutôt utiliser [**Vagrant**](https://www.vagrantup.
 
 Nous utilisons le dépôt [mborne/vagrantbox](https://github.com/mborne/vagrantbox#vagrantbox) pour **créer des VM décrites dans un fichier** [Vagrantfile](https://github.com/mborne/vagrantbox/blob/master/Vagrantfile) avec une commande (`vagrant up`) :
 
-<div class="illustration">
+<div class="center">
 
-![h:300px](img/vagrantbox-up.drawio.png)
+![h:270px](../img/vagrantbox-up.drawio.png)
 
 </div>
 
@@ -184,24 +237,35 @@ Nous soulignerons que :
 
 ---
 
+<!-- _class: chapter -->
+<!-- _paginate: hold -->
+<!-- _footer: "" -->
+
+###### 05
+
+# **Le déploiement de l'application**
+
+---
+
+<!-- _class: columns -->
+
 ## Le déploiement de l'application
 
 ### Principe
 
 Nous avons avec Vagrant et Terraform des outils capables de **créer nos VM as code**.
 
-<div class="left">
+<div class="col">
 
 Il nous reste à trouver une solution pour procéder de même pour déployer nos applications.
 
 </div>
 
-<div class="right illustration">
+<div class="col center">
 
-![h:300px](img/vagrantbox-ansible.drawio.png)
+![h:300px](../img/vagrantbox-ansible.drawio.png)
 
 </div>
-
 
 ---
 
@@ -245,11 +309,12 @@ Nous [trouverons plusieurs exécutable avec Ansible](https://docs.ansible.com/an
 
 ---
 
+<!-- _class: dense -->
+
 ## Le déploiement de l'application
 
 ### Le principe de fonctionnement d'Ansible
 
-<div style="font-size: 0.9em">
 
 S'il faudra réfléchir dans certains cas, nous remarquerons que bien souvent, la traduction des commandes en YAML pour appeler le module Ansible correspondant sera triviale :
 
@@ -267,8 +332,6 @@ sudo apt-get install nginx
     state: present
     update_cache: yes
 ```
-
-</div>
 
 ---
 
@@ -313,23 +376,34 @@ Nous insisterons sur l'apport de Ansible pour :
 
 ---
 
+<!-- _class: columns -->
+
 ## Le déploiement de l'application
 
 ### Processus résultant
 
-<div class="left">
+<div class="col">
 
 En terme de répartition des rôles, nous pourrions aboutir par exemple au processus ci-contre après adoption des outils par les DEV et les OPS.
 
 </div>
 
 
-<div class="right illustration">
+<div class="col center">
 
-![h:400px](img/processus-exploit-tradi-2.drawio.png)
+![h:360px](../img/processus-exploit-tradi-2.drawio.png)
 
 </div>
 
+---
+
+<!-- _class: chapter -->
+<!-- _paginate: hold -->
+<!-- _footer: "" -->
+
+###### 06
+
+# **Que manque-t'il?**
 
 ---
 
@@ -365,9 +439,9 @@ Il faudrait à minima :
 
 Il conviendrait aussi à minima de passer sur une architecture du type suivant en ajoutant un reverse proxy ("lb") :
 
-<div class="illustration">
+<div class="center">
 
-![GeoStack v0.2](schema/geostack-0.2.png)
+![GeoStack v0.2](../schema/geostack-0.2.png)
 
 </div>
 
@@ -384,11 +458,12 @@ Avec un reverse proxy, nous pourrions par exemple :
 
 ---
 
+<!-- _class: dense -->
+
 ## Que manque-t'il?
 
 ### La mise en oeuvre de HTTPS
 
-<div style="font-size: 0.85em">
 
 **Tant que nous serons en HTTP, le mot de passe de l'administrateur GeoServer circulera en clair sur le réseau**. Il conviendrait donc de mettre en oeuvre HTTPS pour y remédier. Nous soulignerons que :
 
@@ -398,8 +473,6 @@ Avec un reverse proxy, nous pourrions par exemple :
   * [https://www.ssllabs.com/ssltest/](https://www.ssllabs.com/ssltest/)
   * [https://www.sslshopper.com](https://www.sslshopper.com/)
 - Pour les services non exposés (intranet, RIE,...), il faudra maîtriser `openssl` pour diagnostiquer et détecter ces problèmes.
-
-</div>
 
 ---
 
@@ -412,7 +485,7 @@ Pour pouvoir exploiter ces deux composants, il faudrait :
 - Configurer la **centralisation des logs**
 - Configurer un **système de supervision**
 
-![Netdata](img/netdata-screenshot.png)
+![Netdata](../img/netdata-screenshot.png)
 
 ---
 
@@ -477,26 +550,37 @@ A ce titre, nous pourrions mettre en oeuvre de **mécanismes de redondance** au 
 
 Nous soulignerons que l'exercice est loin d'être trivial avec GeoServer et PostgreSQL services et comprendrons mieux pourquoi **certains services sont conçus pour répondre nativement à cette problématique** (ElasticSearch, Cassandra, etcd,...)
 
-
 ---
+
+<!-- _class: columns -->
 
 ## Que manque-t'il?
 
 ### Un DevOps capable de traiter tous ces sujets...
 
-<div class="left illustration">
+<div class="col center">
 
-![h:300px](img/mouton-1000-pattes-gemini.png)
+![h:300px](../img/mouton-1000-pattes-gemini.png)
 
-<p style="text: center">(contenu généré par IA avec Gemini)</a></p>
+(contenu généré par IA avec Gemini)
 
 </div>
 
-<div class="right">
+<div class="col">
 
 En l'état, **en donnant les clés d'un IAAS aux équipes de DEV, il faudra en trouver un par équipe de développement...**
 
 </div>
+
+---
+
+<!-- _class: chapter -->
+<!-- _paginate: hold -->
+<!-- _footer: "" -->
+
+###### 07
+
+# **L'incontournable zone d'hébergement**
 
 ---
 
@@ -512,17 +596,18 @@ Les déploiements seront donc généralement réalisés dans une **zone d'héber
 
 ---
 
+<!-- _class: dense -->
+
 ## L'incontournable zone d'hébergement
 
 ### Les principaux composants
 
-<div style="font-size: 0.85em">
 
 Dans cette zone d'hébergement, nous trouverons par exemple l'architecture suivante avec une **mutualisation des composants** exploités par plusieurs applications :
 
-<div class="illustration">
+<div class="center">
 
-![h:320px](img/archi-hebergement-iaas.drawio.png)
+![h:220px](../img/archi-hebergement-iaas.drawio.png)
 
 NB : Prévoir un traitement particulier pour les **services de stockage** simplifiera la mise en oeuvre d'un **plan de sauvegarde** et d'un **plan de reprise d'activité (PRA)**
 
@@ -556,6 +641,8 @@ Il conviendra de **s'assurer que le cadre technique et la méthode de travail pe
 
 ---
 
+<!-- _class: dense -->
+
 ## L'incontournable zone d'hébergement
 
 ### Le délicat recours à une équipe dédiée... (3/3)
@@ -575,8 +662,17 @@ Poser un **cadre "as code"** et **être précis sur les responsabilités (1) et 
 
 Nous verrons par la suite comment :
 
-- Les [conteneurs](conteneurs.html) solutionnent le **problème de partage de responsabilité au niveau des VM** en embarquant les dépendances des applications dans les images (1).
-- [Kubernetes](kubernetes.html) traite ce problème **à l'échelle d'une zone d'hébergement** par exemple en **cloisonnant les applications** (concept *Namespace*) et en permettant aux équipes applicatives de **spécifier les URL externes** (concept *Ingress* pour la configuration du LoadBalancer).
+- Les [conteneurs](../conteneurs/index.md) solutionnent le **problème de partage de responsabilité au niveau des VM** en embarquant les dépendances des applications dans les images (1).
+- [Kubernetes](../kubernetes/index.md) traite ce problème **à l'échelle d'une zone d'hébergement** par exemple en **cloisonnant les applications** (concept *Namespace*) et en permettant aux équipes applicatives de **spécifier les URL externes** (concept *Ingress* pour la configuration du LoadBalancer).
 
 > (1) Nous passerons sous silence la possibilité de fournir l'image d'une VM applicative complète avec un outil tel [Packer](https://www.packer.io/) voire un simple fichier [cloud-init](https://cloud-init.io/).
 
+---
+
+<!-- _class: end -->
+<!-- _paginate: skip -->
+<!-- _footer: "" -->
+
+# **Merci**
+
+[Sommaire du cours](../index.md#2) · [Annexes et références](https://mborne.github.io/devops/)

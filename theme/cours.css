@@ -1,0 +1,61 @@
+/**
+ * @theme cours
+ *
+ * Extension du thème "geodata-paris" (charte Géodata Paris, paquet `@mborne/marp-themes`)
+ * pour les besoins spécifiques du cours (repris de mborne/cours-patron-conception).
+ */
+
+@import 'geodata-paris';
+
+/* ---------- Deux colonnes : les éléments hors colonnes occupent toute la largeur ---------- */
+
+section.columns {
+  grid-template-rows: none;
+  grid-auto-rows: min-content;
+  row-gap: 0;
+}
+
+section.columns > :not(.col):not(header):not(footer) {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Images centrées avec légende ---------- */
+
+.center {
+  text-align: center;
+}
+
+/* légende : paragraphe sans image dans un bloc centré (ou .legende explicite) */
+.center p:not(:has(img)),
+.legende {
+  display: block;
+  font-size: 18px;
+  color: var(--muted);
+}
+
+/* ---------- Notes de bas de diapositive (blockquote hors aplats) ---------- */
+
+section:not(.aside):not(.accent):not(.invert):not(.title):not(.chapter):not(.end) blockquote {
+  font-family: var(--font-body);
+  font-weight: normal;
+  font-size: 0.8em;
+  color: var(--muted);
+  border-left-width: 3px;
+}
+
+/* ---------- Notes en texte réduit ---------- */
+
+.note {
+  font-size: 18px;
+}
+
+/* ---------- Texte réduit pour les diapositives denses ---------- */
+
+section.dense {
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+section.dense pre {
+  font-size: 17px;
+}

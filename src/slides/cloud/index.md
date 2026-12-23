@@ -1,18 +1,46 @@
 ---
-theme: marp-ensg
+marp: true
+theme: cours
 paginate: true
-footer: ENSG - <a href="./#2">Introduction à la méthode DevOps</a> - mars 2025
-header: '<div><img src="./img/logo-ensg.png" alt="ENSG" height="64px"/></div>'
+lang: fr
+title: DevOps dans le cloud
+footer: Introduction à la méthode DevOps — Mickaël Borne — mars 2025
 ---
 
-# DevOps dans le cloud
+<!-- _class: title -->
+<!-- _paginate: skip -->
+<!-- _footer: "" -->
 
-- [La variété des offres](#la-variété-des-offres)
-- [La variété des services supports](#la-variété-des-services-supports)
-- [L'automatisation avec Terraform](#lautomatisation-avec-terraform)
-- [Rendre ses applications "cloud ready"](#rendre-ses-applications-cloud-ready)
+###### Introduction à la méthode DevOps
+
+# DevOps **dans le cloud**
+
+mars 2025
+
+Mickaël Borne
 
 ---
+
+## Plan
+
+1. [La variété des offres](#la-variété-des-offres)
+2. [La variété des services supports](#la-variété-des-services-supports)
+3. [L'automatisation avec Terraform](#lautomatisation-avec-terraform)
+4. [Rendre ses applications cloud ready](#rendre-ses-applications-cloud-ready)
+
+---
+
+<!-- _class: chapter -->
+<!-- _paginate: hold -->
+<!-- _footer: "" -->
+
+###### 01
+
+# **La variété des offres**
+
+---
+
+<!-- _class: dense -->
 
 ## La variété des offres
 
@@ -39,11 +67,12 @@ Il n'est pas évident de répondre dans l'absolu à cette question. Il semble ra
 
 ---
 
+<!-- _class: dense -->
+
 ## La variété des offres
 
 ### Cas des services de stockage
 
-<div style="font-size:0.9em">
 
 A titre d'exemple, pour les **services de stockage** tel PostgreSQL, il peut être pertinent de choisir entre une approche **IaaS ou SaaS** (ex : PostgreSQL géré par l'hébergeur) à moins d'avoir des données jetables (base de diffusion) ou une maîtrise absolue de Kubernetes.
 
@@ -53,8 +82,6 @@ En déployant les services de stockage en amont du déploiement des applications
 - La charge de déploiement des applicatifs est allégée (les services de stockage deviennent des services managés du point de vue des développeurs)
 - Il est plus simple de mettre en oeuvre des plans de sauvegarde et plan de reprise d'activité
 
-</div>
-
 ---
 
 ## La variété des offres
@@ -62,6 +89,16 @@ En déployant les services de stockage en amont du déploiement des applications
 ### Cas des services applicatifs
 
 Le choix peut alors se faire entre **FaaS, PaaS et CaaS** pour les **services applicatifs** en fonction de leur complexité.
+
+---
+
+<!-- _class: chapter -->
+<!-- _paginate: hold -->
+<!-- _footer: "" -->
+
+###### 02
+
+# **La variété des services supports**
 
 ---
 
@@ -90,6 +127,16 @@ Nous conviendrons que ce foisonnement de solutions ne facilitera pas le choix d'
 
 ---
 
+<!-- _class: chapter -->
+<!-- _paginate: hold -->
+<!-- _footer: "" -->
+
+###### 03
+
+# **L'automatisation avec Terraform**
+
+---
+
 ## L'automatisation avec Terraform
 
 Nous nous appuierons sur le dépôt [mborne/gke-playground](https://github.com/mborne/gke-playground#gke-playground) pour illustrer la **capacité de Terraform à automatiser la gestion de plusieurs types de ressources avec éventuellement plusieurs fournisseurs**.
@@ -99,6 +146,16 @@ Nous inspecterons au passage Google Kubernetes Engine (GKE) où nous trouverons 
 - L'authentification basée sur l'IAM
 - La récupération des logs
 - La récupération des métriques systèmes
+
+---
+
+<!-- _class: chapter -->
+<!-- _paginate: hold -->
+<!-- _footer: "" -->
+
+###### 04
+
+# **Rendre ses applications cloud ready**
 
 ---
 
@@ -112,3 +169,13 @@ A l'échelle des applications, **respecter [les 12 facteurs](https://mborne.gith
 - **Pouvoir choisir librement le mode d'hébergement**
 
 Pour les nouvelles applications, il sera intéressant d'**avoir connaissance de ces règles de conception dès la construction**. Pour les autres, il sera intéressant de tendre progressivement vers cet idéal.
+
+---
+
+<!-- _class: end -->
+<!-- _paginate: skip -->
+<!-- _footer: "" -->
+
+# **Merci**
+
+[Sommaire du cours](../index.md#2) · [Annexes et références](https://mborne.github.io/devops/)
