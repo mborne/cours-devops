@@ -497,4 +497,4 @@ Nous allons voir comment y remédier dans la partie [DevOps avec Kubernetes](../
 
 # **Merci**
 
-[Sommaire du cours](../index.md) · [Annexes et références](https://mborne.github.io/devops/)
+[Sommaire du cours](../index.md#2) · [Annexes et références](https://mborne.github.io/devops/)

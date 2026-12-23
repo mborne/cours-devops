@@ -654,4 +654,4 @@ Nous allons à ce titre prendre un peu de recul dans la partie [DevOps dans le c
 
 # **Merci**
 
-[Sommaire du cours](../index.md) · [Annexes et références](https://mborne.github.io/devops/)
+[Sommaire du cours](../index.md#2) · [Annexes et références](https://mborne.github.io/devops/)

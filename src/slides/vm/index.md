@@ -675,4 +675,4 @@ Nous verrons par la suite comment :
 
 # **Merci**
 
-[Sommaire du cours](../index.md) · [Annexes et références](https://mborne.github.io/devops/)
+[Sommaire du cours](../index.md#2) · [Annexes et références](https://mborne.github.io/devops/)
