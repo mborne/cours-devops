@@ -17,5 +17,10 @@
         "vagrantbox",
         "vsphere"
     ],
-    "ansible.python.interpreterPath": "/bin/python"
+    "ansible.python.interpreterPath": "/bin/python",
+    "markdown.marp.themes": [
+        "./node_modules/@mborne/marp-themes/dist/geodata-paris.css",
+        "./theme/cours.css"
+    ],
+    "markdown.marp.html": "all"
 }

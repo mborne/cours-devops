@@ -1,30 +1,68 @@
 ---
-theme: marp-ensg
+marp: true
+theme: cours
 paginate: true
-footer: ENSG - <a href="./#2">Introduction à la méthode DevOps</a> - mars 2025
-header: '<div><img src="./img/logo-ensg.png" alt="ENSG" height="64px"/></div>'
+lang: fr
+title: Les principes de DevOps
+footer: <a href="./#2">Introduction à la méthode DevOps</a> — Mickaël Borne — mars 2025
 ---
 
-# Les principes de DevOps
+<!-- _class: title -->
+<!-- _paginate: skip -->
+<!-- _footer: "" -->
 
-- [Un objectif commun](#un-objectif-commun-12)
-- [Un processus unifiant le DEV et l'OPS](#un-processus-unifiant-le-dev-et-lops-12)
-- [Un processus sujet à l'amélioration continue](#un-processus-sujet-à-lamélioration-continue)
-- [Le modèle CALMS](#le-modèle-calms)
-- [Les métriques](#les-métriques)
-- [L'observabilité](#lobservabilité)
-- [Infrastructure as Code](#infrastructure-as-code)
-- [GitOps](#gitops-13)
-- [Docs as Code](#docs-as-code-14)
-- [Everything as code!](#everything-as-code-13)
+###### Introduction à la méthode DevOps
+
+# Les principes **de DevOps**
+
+mars 2025
+
+Mickaël Borne
 
 ---
+
+<!-- _class: columns -->
+
+## Plan
+
+<div class="col">
+
+1. [Un objectif commun](#un-objectif-commun)
+2. [Un processus unifiant le DEV et l'OPS](#un-processus-unifiant-le-dev-et-lops)
+3. [Un processus sujet à l'amélioration continue](#un-processus-sujet-à-lamélioration-continue)
+4. [Le modèle CALMS](#le-modèle-calms)
+5. [Les métriques](#les-métriques)
+
+</div>
+<div class="col">
+
+6. [L'observabilité](#lobservabilité)
+7. [Infrastructure as Code](#infrastructure-as-code)
+8. [GitOps](#gitops)
+9. [Docs as Code](#docs-as-code)
+10. [Everything as Code!](#everything-as-code)
+
+</div>
+
+---
+
+<!-- _class: chapter -->
+<!-- _paginate: hold -->
+<!-- _footer: "" -->
+
+###### 01
+
+# **Un objectif commun**
+
+---
+
+<!-- _class: columns -->
 
 ## Un objectif commun (1/2)
 
 La séparation des DEV et des OPS conduit à des **objectifs distincts** :
 
-<div class="left">
+<div class="col">
 
 - Les **DEV** veulent **livrer rapidement** des évolutions.
 - Les **OPS** doivent avant tout **assurer la disponibilité**.
@@ -33,13 +71,11 @@ Il en résulte le **mur de la confusion**.
 
 </div>
 
-<div class="right illustration">
+<div class="col center">
 
-<img src="img/mur-de-la-confusion.drawio.png" alt="Mur de la confusion" style="height: 300px" />
+![Mur de la confusion h:300px](img/mur-de-la-confusion.drawio.png)
 
 </div>
-
-
 
 ---
 
@@ -51,13 +87,23 @@ Pour remédier à cette situation, il sera impératif de replacer le produit et 
 
 ---
 
+<!-- _class: chapter -->
+<!-- _paginate: hold -->
+<!-- _footer: "" -->
+
+###### 02
+
+# **Un processus unifiant le DEV et l'OPS**
+
+---
+
 ## Un processus unifiant le DEV et l'OPS (1/2)
 
 Le partage de ce même objectif conduira à **unifier les processus de développement et de déploiement** :
 
-<div class="illustration">
+<div class="center">
 
-<img src="img/Devops-toolchain.svg" style="height: 300px" />
+![h:300px](img/Devops-toolchain.svg)
 
 </div>
 
@@ -67,15 +113,25 @@ Le partage de ce même objectif conduira à **unifier les processus de développ
 
 Nous reconnaîtrons dans ce processus la **roue de Deming** bien connue dans le **domaine de la qualité et l'agilité** :
 
-<div class="illustration">
+<div class="center">
 
-![h:250px](img/PDCA_Cycle_FR.svg)
+![h:190px](img/PDCA_Cycle_FR.svg)
 
 (Source : <a href="https://commons.wikimedia.org/wiki/File:PDCA_Cycle_FR.svg">wikimedia.org - Michel Weinachter</a>)
 
 </div>
 
 Avec DevOps, il est principalement question de **ne pas avoir deux processus distincts pour le développement et le déploiement**.
+
+---
+
+<!-- _class: chapter -->
+<!-- _paginate: hold -->
+<!-- _footer: "" -->
+
+###### 03
+
+# **Un processus sujet à l'amélioration continue**
 
 ---
 
@@ -87,11 +143,22 @@ A ce titre, il conviendra de l'**améliorer en continu**.
 
 ---
 
+<!-- _class: chapter -->
+<!-- _paginate: hold -->
+<!-- _footer: "" -->
+
+###### 04
+
+# **Le modèle CALMS**
+
+---
+
+<!-- _class: dense -->
+
 ## Le modèle CALMS
 
 ### Culture (1/5)
 
-<div style="font-size: 0.9em">
 
 **La gestion des infrastructures est un sujet sensible** faisant l'objet d'un [cadre réglementaire (sécurité des systèmes d'information, RGPD,...)](https://cyber.gouv.fr/sinformer-sur-la-reglementation) et de recommandations (ex : [cyber.gouv.fr - Recommandations relatives à l'administration sécurisée des SI](https://cyber.gouv.fr/publications/recommandations-relatives-ladministration-securisee-des-si)).
 
@@ -101,9 +168,6 @@ Pour faire évoluer les pratiques et les processus, il faudra d'abord une compr�
 - Des **limites des méthodes d'exploitation traditionnelle** (d'où les nombreuses slides)
 - Des **goulots d'étranglement et améliorations possibles dans les processus de déploiement** en vigueurs
 - ...
-
-</div>
-
 
 ---
 
@@ -132,11 +196,12 @@ En pratique, s'orienter vers la méthode DevOps sera délicat sans une **politiq
 
 ---
 
+<!-- _class: dense -->
+
 ## Le modèle CALMS
 
 ### Culture (4/5)
 
-<div style="font-size: 0.95em">
 
 Concrètement, il faudra aller [au-delà de Microsoft Office Excel pour la gestion de projets (support.microsoft.com)](https://support.microsoft.com/fr-fr/office/au-del%C3%A0-de-microsoft-office-excel-pour-la-gestion-de-projets-b68caffe-6552-4764-bc53-9107e12d3e22) et revoir [la gestion du cycle de vie des applications (ALM)](https://www.redhat.com/fr/topics/devops/what-is-application-lifecycle-management-alm) pour :
 
@@ -145,8 +210,6 @@ Concrètement, il faudra aller [au-delà de Microsoft Office Excel pour la gesti
 - Pouvoir **mettre en évidence les problèmes et les améliorations** en systématisant l'utilisation d'un **gestionnaire de ticket** (qui permettra au passage de contacter efficacement les DEV et les OPS).
 
 > MCO = maintien en condition opérationnelle / MCS = Maintien en Condition de Sécurité.
-
-</div>
 
 ---
 
@@ -187,11 +250,12 @@ Le concept **Lean** trouve ses origines chez Toyota avec deux fondamentaux :
 
 ---
 
+<!-- _class: dense -->
+
 ## Le modèle CALMS
 
 ### *Lean* (2/5)
 
-<div style="font-size: 0.9em">
 
 La lecture de [LEAN PRIMER par Craig Larman et Bas Vodde](https://www.leanprimer.com/downloads/lean_primer_fr.pdf) en donnera une idée plus précise mais nous soulignerons que l'accent est mis sur :
 
@@ -200,15 +264,14 @@ La lecture de [LEAN PRIMER par Craig Larman et Bas Vodde](https://www.leanprimer
 - L'**observation sur le terrain** ("Ne regardez pas avec vos yeux, regardez avec vos jambes… les gens qui regardent uniquement les chiffres sont les pires.")
 - La distinction entre ce qui la **production de valeur** et le **gaspillage** classé en trois catégories : [Muda (action sans valeur ajoutée), Mura (variabilité) et Muri (surcharge)](https://www.kostango.com/definition/3m-muda-mura-muri)
 
-</div>
-
 ---
+
+<!-- _class: dense -->
 
 ## Le modèle CALMS
 
 ### *Lean* (3/5)
 
-<div style="font-size: 0.78em">
 
 Au niveau du développement logiciel, Le **Lean** se retrouvera à travers les principes suivants :
 
@@ -222,9 +285,6 @@ Au niveau du développement logiciel, Le **Lean** se retrouvera à travers les p
 
 > c.f. [www.journaldunet.com - Lean Software Development et gestion de projet : décryptage](https://www.journaldunet.com/developpeur/1031853-lean-software-development-et-gestion-de-projet-decryptage/)
 
-</div>
-
-
 ---
 
 ## Le modèle CALMS
@@ -237,14 +297,14 @@ Nous noterons que les principes du *Lean* entrent en résonance avec :
 - La volonté de rapprocher les DEV et les OPS (partage de connaissances, réduction des temps d'attente,...)
 - L'automatisation d'un maximum de tâches.
 
-
 ---
+
+<!-- _class: dense -->
 
 ## Le modèle CALMS
 
 ### *Lean* (5/5)
 
-<div style="font-size: 0.95em">
 
 Le **Lean ne doit pas être perverti en se contentant de chiffres assurant que les ressources sont occupées à 100%** (1). Pour gagner réellement en efficacité, Il faut plutôt **observer le processus de création dans son ensemble** et **permettre les optimisations**. Par ex :
 
@@ -254,8 +314,6 @@ Le **Lean ne doit pas être perverti en se contentant de chiffres assurant que l
 
 > (1) [www.usinenouvelle.com - Dérives du lean : pourquoi la méthode s’est écartée des principes originaux](https://www.usinenouvelle.com/article/derives-du-lean-pourquoi-la-methode-s-est-ecartee-des-principes-originaux.N293559)
 
-</div>
-
 ---
 
 ## Le modèle CALMS
@@ -264,9 +322,9 @@ Le **Lean ne doit pas être perverti en se contentant de chiffres assurant que l
 
 L'adage dit que **"ce qui ne se mesure pas n'existe pas" (Niels Bohr)**. Du moins, ce qui est affiché en rouge sur un graphique sera plus visible au niveau de la direction :
 
-<div class="illustration">
+<div class="center">
 
-![h:230px](img/gantt-retex-livraison.png)
+![h:190px](img/gantt-retex-livraison.png)
 
 Illustration de la problématique des temps d'attente avec l'approche traditionnelle.
 
@@ -286,6 +344,16 @@ Le **partage** et la **transparence** seront importants à plusieurs niveaux. Il
 - La **compréhension partagée** des objectifs et des enjeux
 - Les **transferts de compétences** entre équipes
 - ...
+
+---
+
+<!-- _class: chapter -->
+<!-- _paginate: hold -->
+<!-- _footer: "" -->
+
+###### 05
+
+# **Les métriques**
 
 ---
 
@@ -346,8 +414,9 @@ Pour mesurer la qualité du code, il sera possible de s'appuyer sur :
 
 > [SonarQube](https://www.sonarqube.org/) a le mérite d'offrir une interface unifiée pour différents langages (ce qui plait aux décideurs) mais les outils d'analyse de code dédiés aux langages (jshint, jslint, phpmd, phpstan, cppcheck...) offriront souvent des alertes plus pertinentes ainsi qu'une démarche "as code" dans la gestion des exceptions.
 
-
 ---
+
+<!-- _class: columns -->
 
 ## Les métriques
 
@@ -355,7 +424,7 @@ Pour mesurer la qualité du code, il sera possible de s'appuyer sur :
 
 Les indicateurs suivants donneront une vision plus globale de la qualité d'une application :
 
-<div class="left">
+<div class="col">
 
 - **Nombre de tickets incidents** (par mois, par an,...)
 - **Nombre de tickets incidents ouverts**
@@ -363,7 +432,7 @@ Les indicateurs suivants donneront une vision plus globale de la qualité d'une 
 
 </div>
 
-<div class="right illustration">
+<div class="col center">
 
 ![h:250px](img/metrique-ticket.png)
 
@@ -373,11 +442,12 @@ Exemple de visualisation de métriques sur des tickets.
 
 ---
 
+<!-- _class: dense -->
+
 ## Les métriques
 
 ### Les métriques de qualité du développement (2/3)
 
-<div style="font-size: 0.9em">
 
 Le calcul de telles métriques sera délicat sans :
 
@@ -387,8 +457,6 @@ Le calcul de telles métriques sera délicat sans :
   - Date de création du ticket
   - Date de prise en charge du ticket
   - Date de résolution (à distinguer de la date de confirmation de la résolution)
-
-</div>
 
 ---
 
@@ -403,15 +471,25 @@ En outre, pour raisonner sur des éléments comparables et identifier des axes d
 
 ---
 
+<!-- _class: chapter -->
+<!-- _paginate: hold -->
+<!-- _footer: "" -->
+
+###### 06
+
+# **L'observabilité**
+
+---
+
 ## L'observabilité
 
 ### La supervision du système (1/2)
 
 Les outils de supervision système ([Grafana/Prometheus](https://grafana.com/grafana/dashboards/1860-node-exporter-full/), [centreon](https://www.centreon.com/), [munin](https://munin-monitoring.org/), [netdata](https://www.netdata.cloud/),...) permettront de **surveiller la consommation de ressources** (RAM, CPU, stockage, bande passante,...) :
 
-<div class="illustration">
+<div class="center">
 
-![h:250px](img/prometheus-node-exporter.png)
+![h:230px](img/prometheus-node-exporter.png)
 
 </div>
 
@@ -448,9 +526,9 @@ Une sonde web interroge périodiquement une URL en vérifiant la réponse (code 
 
 Pour les services exposés en ligne, la mise en oeuvre sera triviale avec des outils tels [UptimeRobot](https://uptimerobot.com/), [Uptrends](https://www.uptrends.fr/)...
 
-<div class="illustration">
+<div class="center">
 
-![h:300px](img/uptimerobot-gpp.png)
+![h:230px](img/uptimerobot-gpp.png)
 
 Source <a target="_blank" href="https://stats.uptimerobot.com/28xBxu6Q9">uptimerobot.com - sondes des Géoservices</a>
 </div>
@@ -463,14 +541,13 @@ Source <a target="_blank" href="https://stats.uptimerobot.com/28xBxu6Q9">uptimer
 
 Nous pourrons aussi **étendre les outils de supervision pour ajouter ce type de sonde** ce qui sera particulièrement intéressante pour les **services non exposés** :
 
-<div class="illustration">
+<div class="center">
 
-![h:300px](img/prometheus-blackbox-exporter.png)
+![h:230px](img/prometheus-blackbox-exporter.png)
 
 Surveillance d'une URL à l'aide de <a target="_blank" href="https://github.com/prometheus/blackbox_exporter#blackbox-exporter-">prometheus/blackbox_exporter</a>
 
 </div>
-
 
 ---
 
@@ -482,7 +559,6 @@ La mise en oeuvre de sondes web permettra d'améliorer facilement le *Mean Time 
 
 - Interpréter un échec sur une sonde impliquant plusieurs services en coulisse n'est pas trivial.
 - Déclencher des automatismes en cas de problème (ex : redémarrage d'un service) avec des procédures ou des outils tels [stackstorm](https://stackstorm.com/) l'est encore moins.
-
 
 ---
 
@@ -517,15 +593,17 @@ En cas de problème, il sera nécessaire d'**avoir une vision sur les traitement
 
 La référence historique en matière de **puits de logs** est [la suite ELK (ElasticSearch, Logstash et Kibana)](https://www.elastic.co/fr/what-is/elk-stack) :
 
-<div class="illustration">
+<div class="center">
 
-![h:320px](img/elk.drawio.png)
+![h:230px](img/elk.drawio.png)
 
 Illustration de l'architecture de la stack ELK.
 
 </div>
 
 ---
+
+<!-- _class: dense -->
 
 ## L'observabilité
 
@@ -536,7 +614,7 @@ Il sera là aussi possible de choisir des **variantes et alternatives** :
 - [fluent-bit](https://github.com/fluent/fluent-bit#about) ou [promtail](https://grafana.com/docs/loki/latest/send-data/promtail/) plutôt que Logstash
 - [OpenSearch](https://opensearch.org/) (1) ou [Grafana / Loki](https://grafana.com/oss/loki/) plutôt que ElasticSearch et Kibana :
 
-<div class="illustration">
+<div class="center">
 
 ![h:200px](img/loki.drawio.png)
 
@@ -556,8 +634,6 @@ Nous trouverons aussi des **offres SaaS spécifiques aux hébergeurs** telles :
 - [Google Cloud Logging](https://cloud.google.com/logging?hl=fr)
 - ...
 
-
-
 ---
 
 ## L'observabilité
@@ -565,6 +641,16 @@ Nous trouverons aussi des **offres SaaS spécifiques aux hébergeurs** telles :
 ### Les traces des appels
 
 Pour diagnostiquer des problèmes de performances dans des systèmes complexes, il sera intéressant d'instrumenter le système avec un outil tel [jaeger](https://www.jaegertracing.io/docs/1.38/#trace-detail-view) qui permettra d'avoir le détail des temps de traitement derrière une requête.
+
+---
+
+<!-- _class: chapter -->
+<!-- _paginate: hold -->
+<!-- _footer: "" -->
+
+###### 07
+
+# **Infrastructure as Code**
 
 ---
 
@@ -619,7 +705,7 @@ L'approche IaC laissera une grande liberté de choix dans les **outils du cadre 
 - La configuration se fait par des **appels en ligne de commande (CLI)**? 
 - **Une API WEB est disponible** pour configurer l'outil?
 
-En substance, <span style="color: red; font-weight: bold">seuls les outils pouvant être configurés <u>uniquement</u> via une IHM sont à bannir!</span>
+En substance, <strong class="magenta">seuls les outils pouvant être configurés <u>uniquement</u> via une IHM sont à bannir!</strong>
 
 ---
 
@@ -648,6 +734,16 @@ Nous noterons à ce stade que :
 - Ces outils entreront en concurrence sur certains domaines (ce qui n'en facilitera pas le choix)
 
 Nous les verrons par la suite sur des exemples concrets.
+
+---
+
+<!-- _class: chapter -->
+<!-- _paginate: hold -->
+<!-- _footer: "" -->
+
+###### 08
+
+# **GitOps**
 
 ---
 
@@ -680,11 +776,22 @@ GitOps est ainsi une illustration de l'**utilisation du concept de pull request 
 
 ---
 
+<!-- _class: chapter -->
+<!-- _paginate: hold -->
+<!-- _footer: "" -->
+
+###### 09
+
+# **Docs as Code**
+
+---
+
+<!-- _class: dense -->
+
 ## Docs as Code (1/4)
 
 ### Principe
 
-<div style="font-size: 0.95em">
 
 L'approche [**Docs as Code**](https://www.writethedocs.org/guide/docs-as-code/) invite à **gérer la documentation avec les mêmes outils que ceux qui servent à construire des applications** :
 
@@ -693,8 +800,6 @@ L'approche [**Docs as Code**](https://www.writethedocs.org/guide/docs-as-code/) 
 - Le **système de gestion de ticket** permet de **gérer les évolutions et les anomalies**.
 - Le mécanisme de **merge request** est exploité pour valider des modifications.
 - La chaîne CI/CD permet de **générer et de publier la documentation au format HTML**.
-
-</div>
 
 ---
 
@@ -732,6 +837,16 @@ Dans le cas de DevOps, elle est importante pour :
 
 ---
 
+<!-- _class: chapter -->
+<!-- _paginate: hold -->
+<!-- _footer: "" -->
+
+###### 10
+
+# **Everything as Code!**
+
+---
+
 ## Everything as Code! (1/3)
 
 Au final, il sera très vite tentant de **gérer un maximum d'élément à l'aide du gestionnaire de code source** car il offre **un cadre pour la gestion des évolutions**
@@ -756,4 +871,4 @@ Nous trouverons ainsi :
 
 ## Everything as Code! (3/3)
 
-<span style="color: red; font-weight: bold;">La seule exception concernera les secrets qui ne devront jamais être stockés dans un dépôt!</span> (pas même dans un dépôt privé, car il sera peut-être ouvert un jour!)
+<strong class="magenta">La seule exception concernera les secrets qui ne devront jamais être stockés dans un dépôt!</strong> (pas même dans un dépôt privé, car il sera peut-être ouvert un jour!)

@@ -22,6 +22,10 @@ L'idée est ensuite d'entrer dans la pratique avec :
 * [DevOps avec Kubernetes](https://mborne.github.io/cours-devops/kubernetes.html#1) pour en présenter le principe de fonctionnement, donner un aperçu des principaux concepts et l'intérêt de ces derniers.
 * [DevOps dans le Cloud](https://mborne.github.io/cours-devops/cloud.html#1) pour guider dans le choix entre IaaS, PaaS, SaaS, CaaS,... en fonction du type de service (service de stockage vs application stateless). Nous concluons en insistant sur la nécessité de respecter [les 12 facteurs](https://mborne.github.io/devops/cloud/12-facteurs/) pour **pouvoir déployer facilement une application** et **adapter l'infrastructure à la charge**.
 
+## Construction
+
+Voir [BUILD.md](BUILD.md) pour générer la présentation (Marp avec le thème `geodata-paris` de [mborne/marp-themes](https://github.com/mborne/marp-themes)).
+
 ## License
 
 [LICENSE](LICENSE)

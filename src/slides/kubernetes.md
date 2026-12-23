@@ -1,19 +1,45 @@
 ---
-theme: marp-ensg
+marp: true
+theme: cours
 paginate: true
-footer: ENSG - <a href="./#2">Introduction à la méthode DevOps</a> - mars 2025
-header: '<div><img src="./img/logo-ensg.png" alt="ENSG" height="64px"/></div>'
+lang: fr
+title: DevOps avec Kubernetes
+footer: <a href="./#2">Introduction à la méthode DevOps</a> — Mickaël Borne — mars 2025
 ---
 
-# DevOps avec Kubernetes
+<!-- _class: title -->
+<!-- _paginate: skip -->
+<!-- _footer: "" -->
 
-- [Introduction](#introduction)
-- [Principe de fonctionnement](#principe-de-fonctionnement)
-- [Découvrir Kubernetes par la pratique](#découvrir-kubernetes-par-la-pratique)
-- [Les principaux concepts](#les-principaux-concepts)
-- [Le déploiement de GeoStack avec Kubernetes](#le-déploiement-de-geostack-avec-kubernetes)
-- [Intérêt de Kubernetes](#intérêt-de-kubernetes)
-- [Que manque-t'il à ce stade?](#que-manque-til-à-ce-stade)
+###### Introduction à la méthode DevOps
+
+# DevOps **avec Kubernetes**
+
+mars 2025
+
+Mickaël Borne
+
+---
+
+## Plan
+
+1. [Introduction](#introduction)
+2. [Principe de fonctionnement](#principe-de-fonctionnement)
+3. [Découvrir Kubernetes par la pratique](#découvrir-kubernetes-par-la-pratique)
+4. [Les principaux concepts](#les-principaux-concepts)
+5. [Le déploiement de GeoStack avec Kubernetes](#le-déploiement-de-geostack-avec-kubernetes)
+6. [Intérêt de Kubernetes](#intérêt-de-kubernetes)
+7. [Que manque-t'il à ce stade?](#que-manque-til-à-ce-stade)
+
+---
+
+<!-- _class: chapter -->
+<!-- _paginate: hold -->
+<!-- _footer: "" -->
+
+###### 01
+
+# **Introduction**
 
 ---
 
@@ -52,6 +78,15 @@ Nous allons plutôt nous concentrer sur **Kubernetes** qui est une référence e
 - [KNative - Serverless and Event Driven Applications](https://knative.dev/docs/)
 - [OpenFaaS - Serverless Functions, Made Simple](https://www.openfaas.com/)
 
+---
+
+<!-- _class: chapter -->
+<!-- _paginate: hold -->
+<!-- _footer: "" -->
+
+###### 02
+
+# **Principe de fonctionnement**
 
 ---
 
@@ -78,21 +113,23 @@ Nous verrons que **cette API est centrale dans l'écosystème Kubernetes** :
 
 ---
 
+<!-- _class: columns -->
+
 ## Principe de fonctionnement
 
 ### L'API de Kubernetes (3/3)
 
 Cette API sera centrale pour l'administration d'un cluster Kubernetes :
 
-<div class="left illustration">
+<div class="col center">
 
-![h:350px](img/admin-vm-vs-k8s.drawio.png)
+![h:270px](img/admin-vm-vs-k8s.drawio.png)
 
 Administration VM vs K8S
 
 </div>
 
-<div class="right">
+<div class="col">
 
 Par rapport à l'administration des VM :
 
@@ -118,11 +155,12 @@ En production, les conteneurs applicatifs s'exécuteront sur des **noeuds** (`no
 
 ---
 
+<!-- _class: dense -->
+
 ## Principe de fonctionnement
 
 ### Un modèle réseau ouvert par défaut
 
-<div style="font-size:0.8em">
 
 Avec docker, pour que deux conteneurs puissent communiquer, il faut s'assurer qu'ils partagent le même réseau.
 
@@ -137,7 +175,15 @@ Dans ce cours, nous nous limiterons à noter que **l'utilisation d'un pare-feu c
 > 
 > (2) Un pare-feu externe au cluster ne verra que les IP des noeuds, il ne sera pas possible de raisonner à l'échelle des services pour imposer par exemple l'utilisation d'un proxy sortant.
 
-</div>
+---
+
+<!-- _class: chapter -->
+<!-- _paginate: hold -->
+<!-- _footer: "" -->
+
+###### 03
+
+# **Découvrir Kubernetes par la pratique**
 
 ---
 
@@ -149,11 +195,12 @@ Pour communiquer avec un cluster, nous installerons le client [kubectl](https://
 
 ---
 
+<!-- _class: dense -->
+
 ## Découvrir Kubernetes par la pratique
 
 ### Création d'un cluster de développement
 
-<div style="font-size:0.9em">
 
 Il existe différents outils permettant d'installer un environnement de développement Kubernetes :
 
@@ -165,8 +212,6 @@ Il existe différents outils permettant d'installer un environnement de dévelop
 Nous traiterons l'**installation de K3S avec Ansible sur les VM vagrantbox** à l'aide du dépôt [mborne/k3s-deploy](https://github.com/mborne/k3s-deploy#k3s-deploy) pour faire le lien avec les parties précédentes.
 
 > Nous pourrions [installer K3S sur une simple VM](https://k3s.io/). Vous pourrez aussi tester [mborne/docker-devbox - kind - quickstart.sh](https://github.com/mborne/docker-devbox/tree/master/kind#readme) quand vous serez familiarisé à Kubernetes.
-
-</div>
 
 ---
 
@@ -199,6 +244,16 @@ kubectl get nodes
 ### Et maintenant?
 
 Nous allons maintenant pouvoir **découvrir progressivement les principaux concepts de Kubernetes à l'aide d'exemples**.
+
+---
+
+<!-- _class: chapter -->
+<!-- _paginate: hold -->
+<!-- _footer: "" -->
+
+###### 04
+
+# **Les principaux concepts**
 
 ---
 
@@ -244,19 +299,21 @@ Nous traiterons la [création d'un Job calculant 2000 décimales de PI](https://
 
 ---
 
+<!-- _class: columns -->
+
 ## Les principaux concepts
 
 ### Le concept de Service (1/2)
 
 En première approche, un [Service](https://kubernetes.io/docs/concepts/services-networking/service/) pourra être vu comme un reverse proxy devant les Pods :
 
-<div class="left illustration">
+<div class="col center">
 
-![h:350px](schema/whoami-service.png)
+![h:300px](schema/whoami-service.png)
 
 </div>
 
-<div class="right">
+<div class="col">
 
 Nous traiterons [mborne/k8s-exemples - Création d'un service whoami devant ces Pods](https://github.com/mborne/k8s-exemples#service) et constaterons qu'**un service offre un point d'accès stable à l'un des Pod** dans le cluster (ex : `http://whoami`)
 
@@ -264,11 +321,12 @@ Nous traiterons [mborne/k8s-exemples - Création d'un service whoami devant ces 
 
 ---
 
+<!-- _class: dense -->
+
 ## Les principaux concepts
 
 ### Le concept de Service (2/2)
 
-<div style="font-size: 0.95em">
 
 Nous remarquerons qu'il existe [plusieurs types de services](https://kubernetes.io/fr/docs/concepts/services-networking/service/#publishing-services-service-types) dont :
 
@@ -280,15 +338,14 @@ Nous traiterons [mborne/k8s-exemples - Exposition du service whoami sur une IP p
 
 > (1) K3S simulera la publication en exposant le service sur les machines vagrantbox. Dans d'autres contextes (ex : Google Kubernetes Engine), une IP publique serait affectée pour notre service avec routage du traffic vers le service Kubernetes.
 
-</div>
-
 ---
+
+<!-- _class: dense -->
 
 ## Les principaux concepts
 
 ### Le concept de Namespace
 
-<div style="font-size: 0.95em">
 
 Les [Namespace](https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/) permettent d'isoler des groupes de ressources définies dans un même cluster. Ils permettent d'héberger et de **cloisonner plusieurs applications dans un même cluster** (*Namespace as a service*).
 
@@ -299,9 +356,9 @@ Nous traiterons [mborne/k8s-exemples - Namespace](https://github.com/mborne/k8s-
 
 Nous verrons **comment créer et utiliser un namespace dédié pour l'application whoami**.
 
-</div>
-
 ---
+
+<!-- _class: columns -->
 
 ## Les principaux concepts
 
@@ -309,19 +366,21 @@ Nous verrons **comment créer et utiliser un namespace dédié pour l'applicatio
 
 Le concept [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/) permettra de **spécifier l'exposition d'un service en HTTP/HTTPS**.
 
-<div class="left">
+<div class="col">
 
 Ci contre, nous spécifions l'exposition du service `"whoami"` sur le domaine `"whoami.dev.localhost"` :
 
 </div>
 
-<div class="right illustration">
+<div class="col center">
 
-![h:350px](schema/whoami-ingress.png)
+![h:300px](schema/whoami-ingress.png)
 
 </div>
 
 ---
+
+<!-- _class: columns -->
 
 ## Les principaux concepts
 
@@ -329,15 +388,15 @@ Ci contre, nous spécifions l'exposition du service `"whoami"` sur le domaine `"
 
 L'exposition des ressources [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/) sera prise en charge par un [*Ingress Controller*](https://kubernetes.io/docs/concepts/services-networking/ingress-controllers/).
 
-<div class="left">
+<div class="col">
 
 Nous trouverons [plusieurs implémentations](https://kubernetes.io/docs/concepts/services-networking/ingress-controllers/#additional-controllers) dont une implémentation [Traefik](https://github.com/mborne/docker-devbox/tree/master/traefik#usage-with-kubernetes) qui est installée par défault avec K3S.
 
 </div>
 
-<div class="left illustration">
+<div class="col center">
 
-![h:350px](schema/traefik-ingress-controller.png)
+![h:270px](schema/traefik-ingress-controller.png)
 
 Illustration de Traefik en tant qu'Ingress Controller
 
@@ -356,11 +415,12 @@ Nous traiterons [mborne/k8s-exemples - Ingress](https://github.com/mborne/k8s-ex
 
 ---
 
+<!-- _class: dense -->
+
 ## Les principaux concepts
 
 ### Le stockage et les volumes
 
-<div style="font-size: 0.95em">
 
 Nous retrouverons le concept de [Volume](https://kubernetes.io/docs/concepts/storage/volumes/) repris à Docker. Nous trouverons toutefois de nombreux concepts complémentaires permettant :
 
@@ -372,8 +432,6 @@ Nous retrouverons le concept de [Volume](https://kubernetes.io/docs/concepts/sto
 
 Nous survolerons l'annexe [Kubernetes - les volumes et le stockage](https://mborne.github.io/outils/kubernetes/stockage/) pour constater que **Kubernetes offre de nombreuses possibilités en matière de stockage** mais que **c'est un sujet complexe**.
 
-</div>
-
 ---
 
 ## Les principaux concepts
@@ -383,6 +441,16 @@ Nous survolerons l'annexe [Kubernetes - les volumes et le stockage](https://mbor
 Pour les déploiements complexes, nous trouverons des **opérateurs** qui seront chargés de **déployer des applications complexes**.
 
 Par exemple, nous pourrons utiliser [CloudNativePG](https://cloudnative-pg.io/) pour déployer un cluster PostgreSQL (voir [postgis-cluster.yaml](https://github.com/mborne/docker-devbox/blob/master/cnpg/manifest/postgis-cluster.yaml)).
+
+---
+
+<!-- _class: chapter -->
+<!-- _paginate: hold -->
+<!-- _footer: "" -->
+
+###### 05
+
+# **Le déploiement de GeoStack avec Kubernetes**
 
 ---
 
@@ -401,19 +469,31 @@ Voir [mborne/geostack-deploy - k8s - Déploiement de GeoStack avec Kubernetes](h
 
 ---
 
+<!-- _class: chapter -->
+<!-- _paginate: hold -->
+<!-- _footer: "" -->
+
+###### 06
+
+# **Intérêt de Kubernetes**
+
+---
+
+<!-- _class: columns -->
+
 ## Intérêt de Kubernetes
 
 ### Un cadre standardisé pour la zone d'hébergement
 
-<div class="left">
+<div class="col">
 
 En résumé, Kubernetes offre des **concepts standardisés pour chacun des éléments à configurer dans la zone d'hébergement**.
 
 </div>
 
-<div class="right illustration">
+<div class="col center">
 
-![h:380px](img/archi-hebergement-k8s.drawio.png)
+![h:320px](img/archi-hebergement-k8s.drawio.png)
 
 Exemple d'architecture de zone d'hébergement K8S
 
@@ -450,11 +530,12 @@ Avec Kubernetes, nous pouvons **gérer as code** :
 
 ---
 
+<!-- _class: dense -->
+
 ## Intérêt de Kubernetes
 
 ### Un cadre pour le partage des responsabilités
 
-<div style="font-size:0.9em">
 
 Avec une **zone d'hébergement IAAS**, il était difficile d'aller loin qu'une approche du style suivant induisant des **conflits de gestion** :
 
@@ -466,7 +547,15 @@ Avec **Kubernetes**, la présence d'une API REST permet de **gérer beaucoup plu
 - Les AppOps disposent de droits uniquement sur leurs namespaces applicatifs
 - Les AppOps disposent de droits limités sur les différents types d'objet Kubernetes dans ces namespaces (ex : possibilité de consulter les règles de pare-feu (NetworkPolicy) sans possibilité de les modifier)
 
-</div>
+---
+
+<!-- _class: chapter -->
+<!-- _paginate: hold -->
+<!-- _footer: "" -->
+
+###### 07
+
+# **Que manque-t'il à ce stade?**
 
 ---
 
@@ -555,5 +644,4 @@ Il convient aussi de noter que :
 - **Déployer et maintenir des applications "Stateful"** telles des bases de données **en environnement Kubernetes n'est pas trivial** et demandera une **maîtrise du stockage** avec Kubernetes.
 - **Kubernetes est une solution bas niveau** qui sera **moins efficace qu'une offre PaaS ou SaaS pour déployer certaines applications** (ex : CMS, site statique,...).
 
-Nous allons à ce titre prendre un peu de recul dans la partie [DevOps dans le cloud](cloud.html) et aborder la possibilité d'hybrider les solutions.
-
+Nous allons à ce titre prendre un peu de recul dans la partie [DevOps dans le cloud](cloud.md) et aborder la possibilité d'hybrider les solutions.
