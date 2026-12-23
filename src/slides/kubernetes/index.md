@@ -123,7 +123,7 @@ Cette API sera centrale pour l'administration d'un cluster Kubernetes :
 
 <div class="col center">
 
-![h:270px](img/admin-vm-vs-k8s.drawio.png)
+![h:270px](../img/admin-vm-vs-k8s.drawio.png)
 
 Administration VM vs K8S
 
@@ -278,8 +278,8 @@ Nous traiterons les exemples [mborne/k8s-exemples - Pods](https://github.com/mbo
 
 En pratique, les [Pods](https://kubernetes.io/docs/concepts/workloads/pods/) ne sont pas créés manuellement. Nous définissons plutôt des [charges de travail (*workloads*)](https://kubernetes.io/docs/concepts/workloads/) adaptées à la nature de l'application pour créer les Pods :
 
-- Un [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) pour un **service sans état** (ex : [whoami](schema/whoami-deployment.png))
-- Un [StatefulSet](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/) pour **un service avec état** (ex : [PostgreSQL](schema/postgres-statefulset.png) où chaque Pod disposera de son propre stockage)
+- Un [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) pour un **service sans état** (ex : [whoami](../schema/whoami-deployment.png))
+- Un [StatefulSet](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/) pour **un service avec état** (ex : [PostgreSQL](../schema/postgres-statefulset.png) où chaque Pod disposera de son propre stockage)
 - Un [DaemonSet](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/) pour exécuter **un Pod par noeud** (ex : [fluent-bit](https://fluentbit.io/) pour la collecte des logs)
 
 Nous traiterons le premier cas avec [mborne/k8s-exemples - Création de plusieurs Pod whoami à l'aide d'un Deployment](https://github.com/mborne/k8s-exemples#deployment).
@@ -309,7 +309,7 @@ En première approche, un [Service](https://kubernetes.io/docs/concepts/services
 
 <div class="col center">
 
-![h:300px](schema/whoami-service.png)
+![h:300px](../schema/whoami-service.png)
 
 </div>
 
@@ -374,7 +374,7 @@ Ci contre, nous spécifions l'exposition du service `"whoami"` sur le domaine `"
 
 <div class="col center">
 
-![h:300px](schema/whoami-ingress.png)
+![h:300px](../schema/whoami-ingress.png)
 
 </div>
 
@@ -396,7 +396,7 @@ Nous trouverons [plusieurs implémentations](https://kubernetes.io/docs/concepts
 
 <div class="col center">
 
-![h:270px](schema/traefik-ingress-controller.png)
+![h:270px](../schema/traefik-ingress-controller.png)
 
 Illustration de Traefik en tant qu'Ingress Controller
 
@@ -493,7 +493,7 @@ En résumé, Kubernetes offre des **concepts standardisés pour chacun des élé
 
 <div class="col center">
 
-![h:320px](img/archi-hebergement-k8s.drawio.png)
+![h:320px](../img/archi-hebergement-k8s.drawio.png)
 
 Exemple d'architecture de zone d'hébergement K8S
 
@@ -644,7 +644,7 @@ Il convient aussi de noter que :
 - **Déployer et maintenir des applications "Stateful"** telles des bases de données **en environnement Kubernetes n'est pas trivial** et demandera une **maîtrise du stockage** avec Kubernetes.
 - **Kubernetes est une solution bas niveau** qui sera **moins efficace qu'une offre PaaS ou SaaS pour déployer certaines applications** (ex : CMS, site statique,...).
 
-Nous allons à ce titre prendre un peu de recul dans la partie [DevOps dans le cloud](cloud.md) et aborder la possibilité d'hybrider les solutions.
+Nous allons à ce titre prendre un peu de recul dans la partie [DevOps dans le cloud](../cloud/index.md) et aborder la possibilité d'hybrider les solutions.
 
 ---
 
@@ -654,4 +654,4 @@ Nous allons à ce titre prendre un peu de recul dans la partie [DevOps dans le c
 
 # **Merci**
 
-[Sommaire du cours](index.md) · [Annexes et références](https://mborne.github.io/devops/)
+[Sommaire du cours](../index.md) · [Annexes et références](https://mborne.github.io/devops/)

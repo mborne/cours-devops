@@ -65,7 +65,7 @@ Par rapport aux VM, les conteneurs docker sont basés sur des **fonctionnalités
 
 <div class="col center">
 
-![Conteneur vs VM h:200px](img/docker-vs-vm.png)
+![Conteneur vs VM h:200px](../img/docker-vs-vm.png)
 
 (source : <a href="https://www.docker.com/resources/what-container/">www.docker.com - Comparing Containers and Virtual Machines</a>)
 
@@ -317,7 +317,7 @@ Si docker n'est pas installé sur votre poste, vous pourrez :
 
 <div class="col center">
 
-![h:230px](img/play-with-docker.png)
+![h:230px](../img/play-with-docker.png)
 
 Play with Docker
 
@@ -487,7 +487,7 @@ En l'état, si cherchions à héberger GeoStack sur plusieurs machines, nous rem
 
 Les **conteneurs** étant une **technologie d'isolation**, nous avons actuellement uniquement l'option de **scalabilité verticale**.
 
-Nous allons voir comment y remédier dans la partie [DevOps avec Kubernetes](kubernetes.md).
+Nous allons voir comment y remédier dans la partie [DevOps avec Kubernetes](../kubernetes/index.md).
 
 ---
 
@@ -497,4 +497,4 @@ Nous allons voir comment y remédier dans la partie [DevOps avec Kubernetes](kub
 
 # **Merci**
 
-[Sommaire du cours](index.md) · [Annexes et références](https://mborne.github.io/devops/)
+[Sommaire du cours](../index.md) · [Annexes et références](https://mborne.github.io/devops/)

@@ -6,8 +6,10 @@
  */
 
 /*
- * Réécriture des liens entre présentations : "poo.md" -> "poo.html"
- * (les sources restent navigables sur GitHub et vérifiables par markdown-link-check).
+ * Réécriture des liens entre présentations (chaque deck est dans son dossier) :
+ * - "../vm/index.md" -> "../vm/" et "../index.md" -> "../"
+ * - "page.md" -> "page.html" (autres cas)
+ * Les sources restent navigables sur GitHub et vérifiables par markdown-link-check.
  */
 function mdLinksToHtml(md) {
     md.core.ruler.push('md_links_to_html', (state) => {
@@ -16,7 +18,12 @@ function mdLinksToHtml(md) {
                 if (token.type === 'link_open') {
                     const href = token.attrGet('href');
                     if (href && !/^[a-z]+:/i.test(href)) {
-                        token.attrSet('href', href.replace(/\.md(#.*)?$/, '.html$1'));
+                        token.attrSet(
+                            'href',
+                            href
+                                .replace(/(^|\/)index\.md(#.*)?$/, (m, slash, hash) => (slash || './') + (hash || ''))
+                                .replace(/\.md(#.*)?$/, '.html$1')
+                        );
                     }
                 }
                 if (token.children) {

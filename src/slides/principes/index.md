@@ -73,7 +73,7 @@ Il en résulte le **mur de la confusion**.
 
 <div class="col center">
 
-![Mur de la confusion h:300px](img/mur-de-la-confusion.drawio.png)
+![Mur de la confusion h:300px](../img/mur-de-la-confusion.drawio.png)
 
 </div>
 
@@ -103,7 +103,7 @@ Le partage de ce même objectif conduira à **unifier les processus de développ
 
 <div class="center">
 
-![h:300px](img/Devops-toolchain.svg)
+![h:300px](../img/Devops-toolchain.svg)
 
 </div>
 
@@ -115,7 +115,7 @@ Nous reconnaîtrons dans ce processus la **roue de Deming** bien connue dans le 
 
 <div class="center">
 
-![h:190px](img/PDCA_Cycle_FR.svg)
+![h:190px](../img/PDCA_Cycle_FR.svg)
 
 (Source : <a href="https://commons.wikimedia.org/wiki/File:PDCA_Cycle_FR.svg">wikimedia.org - Michel Weinachter</a>)
 
@@ -324,7 +324,7 @@ L'adage dit que **"ce qui ne se mesure pas n'existe pas" (Niels Bohr)**. Du moin
 
 <div class="center">
 
-![h:190px](img/gantt-retex-livraison.png)
+![h:190px](../img/gantt-retex-livraison.png)
 
 Illustration de la problématique des temps d'attente avec l'approche traditionnelle.
 
@@ -434,7 +434,7 @@ Les indicateurs suivants donneront une vision plus globale de la qualité d'une 
 
 <div class="col center">
 
-![h:250px](img/metrique-ticket.png)
+![h:250px](../img/metrique-ticket.png)
 
 Exemple de visualisation de métriques sur des tickets.
 
@@ -489,7 +489,7 @@ Les outils de supervision système ([Grafana/Prometheus](https://grafana.com/gra
 
 <div class="center">
 
-![h:230px](img/prometheus-node-exporter.png)
+![h:230px](../img/prometheus-node-exporter.png)
 
 </div>
 
@@ -528,7 +528,7 @@ Pour les services exposés en ligne, la mise en oeuvre sera triviale avec des ou
 
 <div class="center">
 
-![h:230px](img/uptimerobot-gpp.png)
+![h:230px](../img/uptimerobot-gpp.png)
 
 Source <a target="_blank" href="https://stats.uptimerobot.com/28xBxu6Q9">uptimerobot.com - sondes des Géoservices</a>
 </div>
@@ -543,7 +543,7 @@ Nous pourrons aussi **étendre les outils de supervision pour ajouter ce type de
 
 <div class="center">
 
-![h:230px](img/prometheus-blackbox-exporter.png)
+![h:230px](../img/prometheus-blackbox-exporter.png)
 
 Surveillance d'une URL à l'aide de <a target="_blank" href="https://github.com/prometheus/blackbox_exporter#blackbox-exporter-">prometheus/blackbox_exporter</a>
 
@@ -595,7 +595,7 @@ La référence historique en matière de **puits de logs** est [la suite ELK (El
 
 <div class="center">
 
-![h:230px](img/elk.drawio.png)
+![h:230px](../img/elk.drawio.png)
 
 Illustration de l'architecture de la stack ELK.
 
@@ -616,7 +616,7 @@ Il sera là aussi possible de choisir des **variantes et alternatives** :
 
 <div class="center">
 
-![h:200px](img/loki.drawio.png)
+![h:200px](../img/loki.drawio.png)
 
 </div>
 
@@ -881,4 +881,4 @@ Nous trouverons ainsi :
 
 # **Merci**
 
-[Sommaire du cours](index.md) · [Annexes et références](https://mborne.github.io/devops/)
+[Sommaire du cours](../index.md) · [Annexes et références](https://mborne.github.io/devops/)

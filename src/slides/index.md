@@ -27,12 +27,12 @@ Mickaël Borne
 
 <div class="col">
 
-1. [Les origines de DevOps](origines.md)
-2. [Les principes de DevOps](principes.md)
-3. [DevOps avec des VM](vm.md)
-4. [DevOps avec des conteneurs](conteneurs.md)
-5. [DevOps avec Kubernetes](kubernetes.md)
-6. [DevOps dans le cloud](cloud.md)
+1. [Les origines de DevOps](origines/index.md)
+2. [Les principes de DevOps](principes/index.md)
+3. [DevOps avec des VM](vm/index.md)
+4. [DevOps avec des conteneurs](conteneurs/index.md)
+5. [DevOps avec Kubernetes](kubernetes/index.md)
+6. [DevOps dans le cloud](cloud/index.md)
 
 [Annexes et références](https://mborne.github.io/devops/)
 

@@ -63,7 +63,7 @@ La fin des années 90 marque le début de la démocratisation d'internet :
 
 <div class="center">
 
-![h:300px](img/credoc-internet-historique.png)
+![h:300px](../img/credoc-internet-historique.png)
 
 </div>
 
@@ -101,7 +101,7 @@ Ils répondront par de nouvelles approches au niveau des traitements (ex : [MapR
 
 <div class="col center">
 
-![w:100%](img/scalabilite-horizontale-verticale.drawio.png)
+![w:100%](../img/scalabilite-horizontale-verticale.drawio.png)
 
 </div>
 
@@ -140,7 +140,7 @@ La démocratisation d'internet et des applications en réseau se traduira aussi 
 
 <div class="center">
 
-![h:300px](img/livraison-avant-apres.drawio.png)
+![h:300px](../img/livraison-avant-apres.drawio.png)
 
 </div>
 
@@ -177,7 +177,7 @@ Nous nous souviendrons des heures sombres où l'utilisation d'un gestionnaire de
 
 <div class="center">
 
-![La gestion traditionnelle d'un historique](img/scm-avant-git.png)
+![La gestion traditionnelle d'un historique](../img/scm-avant-git.png)
 
 La gestion de l'historique d'un projet d'étudiant <br /> (avant que l'utilisation d'un gestionnaire de code source soit enseignée à l'ENSG)
 
@@ -243,7 +243,7 @@ Les outils d'**intégration continue** tels [Hudson sorti en 2005](https://en.wi
 
 <div class="col center">
 
-![h:270px](img/jenkins-demo-pipeline.png)
+![h:270px](../img/jenkins-demo-pipeline.png)
 
 [www.jenkins.io - Creating a Jenkinsfile](https://www.jenkins.io/doc/book/pipeline/jenkinsfile/#creating-a-jenkinsfile)
 </div>
@@ -264,7 +264,7 @@ Des solutions d'**intégration continue** telles [GitHub actions](https://github
 
 <div class="col center">
 
-![h:270px](img/github-actions-nodejs.png)
+![h:270px](../img/github-actions-nodejs.png)
 
 [mborne/node-extract - actions](https://github.com/mborne/node-extract/actions)
 
@@ -290,7 +290,7 @@ La [virtualisation](https://blog.stephane-robert.info/docs/virtualiser/introduct
 
 <div class="center">
 
-![h:230px](img/virtualbox-devenv.png)
+![h:230px](../img/virtualbox-devenv.png)
 
 Illustration de l'utilisation de VirtualBox pour construire un environnement de développement
 
@@ -305,7 +305,7 @@ Pour la culture, nous soulignerons qu'il existe différents types d'hyperviseurs
 
 <div class="center">
 
-![h:270px](img/types-hyperviseurs.drawio.png)
+![h:270px](../img/types-hyperviseurs.drawio.png)
 
 Les différents type d'hyperviseurs.
 
@@ -323,7 +323,7 @@ A l'usage, nous mémoriserons que l'**utilisation de VM permet de faire abstract
 
 <div class="col center">
 
-![h:230px](img/virtualisation-app.drawio.png)
+![h:230px](../img/virtualisation-app.drawio.png)
 
 Virtualisation des applications.
 </div>
@@ -389,7 +389,7 @@ Plus largement, le principe de mise à disposition d'une **API permettant de con
 
 <div class="col center">
 
-![Illustration principe IaaS h:230px](img/virtualisation-app-iaas.drawio.png)
+![Illustration principe IaaS h:230px](../img/virtualisation-app-iaas.drawio.png)
 
 </div>
 
@@ -418,7 +418,7 @@ Les offres cloud se diversifieront assez naturellement avec une **prise en charg
 
 <div class="center">
 
-![h:270px](img/iaas-paas-saas-redhat.png)
+![h:270px](../img/iaas-paas-saas-redhat.png)
 
 Source : <a href="https://www.redhat.com/fr/topics/cloud-computing/iaas-vs-paas-vs-saas">www.redhat.com - IaaS, PaaS, SaaS : quelles sont les différences ?</a>
 
@@ -454,7 +454,7 @@ Nous trouverons par exemple le processus suivant pour déployer une application 
 
 <div class="center">
 
-![Processus d'exploitation traditionnelle h:300px](img/processus-exploit-tradi.drawio.png)
+![Processus d'exploitation traditionnelle h:300px](../img/processus-exploit-tradi.drawio.png)
 
 </div>
 
@@ -549,7 +549,7 @@ DevOps dépasse à ce titre la simple problématique de l'automatisation des dé
 - Pour pouvoir **livrer régulièrement et fréquemment des applications** et **s'adapter à la charge**, il faut de **l'agilité dans la gestion des infrastructures**.
 - Pour introduire de l'**agilité dans les infrastructures**, il faut un **rapprochement entre les activités de développement (DEV) et d'exploitation (OPS)**.
 
-Dans la partie [les principes de DevOps](principes.md), nous allons tâcher de voir plus précisément comment procéder pour atteindre cette cible.
+Dans la partie [les principes de DevOps](../principes/index.md), nous allons tâcher de voir plus précisément comment procéder pour atteindre cette cible.
 
 ---
 
@@ -559,4 +559,4 @@ Dans la partie [les principes de DevOps](principes.md), nous allons tâcher de v
 
 # **Merci**
 
-[Sommaire du cours](index.md) · [Annexes et références](https://mborne.github.io/devops/)
+[Sommaire du cours](../index.md) · [Annexes et références](https://mborne.github.io/devops/)

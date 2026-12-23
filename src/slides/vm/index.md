@@ -70,7 +70,7 @@ Nous commencerons par l'architecture triviale suivante :
 
 <div class="center">
 
-![GeoStack 0.1](schema/geostack-0.1.png)
+![GeoStack 0.1](../schema/geostack-0.1.png)
 
 </div>
 
@@ -217,7 +217,7 @@ Nous utilisons le dépôt [mborne/vagrantbox](https://github.com/mborne/vagrantb
 
 <div class="center">
 
-![h:270px](img/vagrantbox-up.drawio.png)
+![h:270px](../img/vagrantbox-up.drawio.png)
 
 </div>
 
@@ -263,7 +263,7 @@ Il nous reste à trouver une solution pour procéder de même pour déployer nos
 
 <div class="col center">
 
-![h:300px](img/vagrantbox-ansible.drawio.png)
+![h:300px](../img/vagrantbox-ansible.drawio.png)
 
 </div>
 
@@ -391,7 +391,7 @@ En terme de répartition des rôles, nous pourrions aboutir par exemple au proce
 
 <div class="col center">
 
-![h:360px](img/processus-exploit-tradi-2.drawio.png)
+![h:360px](../img/processus-exploit-tradi-2.drawio.png)
 
 </div>
 
@@ -441,7 +441,7 @@ Il conviendrait aussi à minima de passer sur une architecture du type suivant e
 
 <div class="center">
 
-![GeoStack v0.2](schema/geostack-0.2.png)
+![GeoStack v0.2](../schema/geostack-0.2.png)
 
 </div>
 
@@ -485,7 +485,7 @@ Pour pouvoir exploiter ces deux composants, il faudrait :
 - Configurer la **centralisation des logs**
 - Configurer un **système de supervision**
 
-![Netdata](img/netdata-screenshot.png)
+![Netdata](../img/netdata-screenshot.png)
 
 ---
 
@@ -560,7 +560,7 @@ Nous soulignerons que l'exercice est loin d'être trivial avec GeoServer et Post
 
 <div class="col center">
 
-![h:300px](img/mouton-1000-pattes-gemini.png)
+![h:300px](../img/mouton-1000-pattes-gemini.png)
 
 (contenu généré par IA avec Gemini)
 
@@ -607,7 +607,7 @@ Dans cette zone d'hébergement, nous trouverons par exemple l'architecture suiva
 
 <div class="center">
 
-![h:220px](img/archi-hebergement-iaas.drawio.png)
+![h:220px](../img/archi-hebergement-iaas.drawio.png)
 
 NB : Prévoir un traitement particulier pour les **services de stockage** simplifiera la mise en oeuvre d'un **plan de sauvegarde** et d'un **plan de reprise d'activité (PRA)**
 
@@ -662,8 +662,8 @@ Poser un **cadre "as code"** et **être précis sur les responsabilités (1) et 
 
 Nous verrons par la suite comment :
 
-- Les [conteneurs](conteneurs.md) solutionnent le **problème de partage de responsabilité au niveau des VM** en embarquant les dépendances des applications dans les images (1).
-- [Kubernetes](kubernetes.md) traite ce problème **à l'échelle d'une zone d'hébergement** par exemple en **cloisonnant les applications** (concept *Namespace*) et en permettant aux équipes applicatives de **spécifier les URL externes** (concept *Ingress* pour la configuration du LoadBalancer).
+- Les [conteneurs](../conteneurs/index.md) solutionnent le **problème de partage de responsabilité au niveau des VM** en embarquant les dépendances des applications dans les images (1).
+- [Kubernetes](../kubernetes/index.md) traite ce problème **à l'échelle d'une zone d'hébergement** par exemple en **cloisonnant les applications** (concept *Namespace*) et en permettant aux équipes applicatives de **spécifier les URL externes** (concept *Ingress* pour la configuration du LoadBalancer).
 
 > (1) Nous passerons sous silence la possibilité de fournir l'image d'une VM applicative complète avec un outil tel [Packer](https://www.packer.io/) voire un simple fichier [cloud-init](https://cloud-init.io/).
 
@@ -675,4 +675,4 @@ Nous verrons par la suite comment :
 
 # **Merci**
 
-[Sommaire du cours](index.md) · [Annexes et références](https://mborne.github.io/devops/)
+[Sommaire du cours](../index.md) · [Annexes et références](https://mborne.github.io/devops/)
