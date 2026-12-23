@@ -4,7 +4,7 @@ theme: cours
 paginate: true
 lang: fr
 title: DevOps dans le cloud
-footer: <a href="./#2">Introduction à la méthode DevOps</a> — Mickaël Borne — mars 2025
+footer: Introduction à la méthode DevOps — Mickaël Borne — mars 2025
 ---
 
 <!-- _class: title -->
@@ -169,3 +169,13 @@ A l'échelle des applications, **respecter [les 12 facteurs](https://mborne.gith
 - **Pouvoir choisir librement le mode d'hébergement**
 
 Pour les nouvelles applications, il sera intéressant d'**avoir connaissance de ces règles de conception dès la construction**. Pour les autres, il sera intéressant de tendre progressivement vers cet idéal.
+
+---
+
+<!-- _class: end -->
+<!-- _paginate: skip -->
+<!-- _footer: "" -->
+
+# **Merci**
+
+[Sommaire du cours](index.md) · [Annexes et références](https://mborne.github.io/devops/)

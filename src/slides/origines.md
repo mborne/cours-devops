@@ -4,7 +4,7 @@ theme: cours
 paginate: true
 lang: fr
 title: Les origines de DevOps
-footer: <a href="./#2">Introduction à la méthode DevOps</a> — Mickaël Borne — mars 2025
+footer: Introduction à la méthode DevOps — Mickaël Borne — mars 2025
 ---
 
 <!-- _class: title -->
@@ -550,3 +550,13 @@ DevOps dépasse à ce titre la simple problématique de l'automatisation des dé
 - Pour introduire de l'**agilité dans les infrastructures**, il faut un **rapprochement entre les activités de développement (DEV) et d'exploitation (OPS)**.
 
 Dans la partie [les principes de DevOps](principes.md), nous allons tâcher de voir plus précisément comment procéder pour atteindre cette cible.
+
+---
+
+<!-- _class: end -->
+<!-- _paginate: skip -->
+<!-- _footer: "" -->
+
+# **Merci**
+
+[Sommaire du cours](index.md) · [Annexes et références](https://mborne.github.io/devops/)

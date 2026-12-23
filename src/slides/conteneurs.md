@@ -4,7 +4,7 @@ theme: cours
 paginate: true
 lang: fr
 title: DevOps avec des conteneurs
-footer: <a href="./#2">Introduction à la méthode DevOps</a> — Mickaël Borne — mars 2025
+footer: Introduction à la méthode DevOps — Mickaël Borne — mars 2025
 ---
 
 <!-- _class: title -->
@@ -488,3 +488,13 @@ En l'état, si cherchions à héberger GeoStack sur plusieurs machines, nous rem
 Les **conteneurs** étant une **technologie d'isolation**, nous avons actuellement uniquement l'option de **scalabilité verticale**.
 
 Nous allons voir comment y remédier dans la partie [DevOps avec Kubernetes](kubernetes.md).
+
+---
+
+<!-- _class: end -->
+<!-- _paginate: skip -->
+<!-- _footer: "" -->
+
+# **Merci**
+
+[Sommaire du cours](index.md) · [Annexes et références](https://mborne.github.io/devops/)

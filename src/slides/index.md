@@ -4,7 +4,7 @@ theme: cours
 paginate: true
 lang: fr
 title: Introduction à la méthode DevOps
-footer: <a href="./#2">Introduction à la méthode DevOps</a> — Mickaël Borne — mars 2025
+footer: Introduction à la méthode DevOps — Mickaël Borne — mars 2025
 ---
 
 <!-- _class: title -->

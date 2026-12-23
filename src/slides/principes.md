@@ -4,7 +4,7 @@ theme: cours
 paginate: true
 lang: fr
 title: Les principes de DevOps
-footer: <a href="./#2">Introduction à la méthode DevOps</a> — Mickaël Borne — mars 2025
+footer: Introduction à la méthode DevOps — Mickaël Borne — mars 2025
 ---
 
 <!-- _class: title -->
@@ -872,3 +872,13 @@ Nous trouverons ainsi :
 ## Everything as Code! (3/3)
 
 <strong class="magenta">La seule exception concernera les secrets qui ne devront jamais être stockés dans un dépôt!</strong> (pas même dans un dépôt privé, car il sera peut-être ouvert un jour!)
+
+---
+
+<!-- _class: end -->
+<!-- _paginate: skip -->
+<!-- _footer: "" -->
+
+# **Merci**
+
+[Sommaire du cours](index.md) · [Annexes et références](https://mborne.github.io/devops/)
